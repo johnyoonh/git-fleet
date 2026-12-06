@@ -1,0 +1,11 @@
+[Unit]
+Description=Periodically fetch registered Git Fleet repositories
+
+[Timer]
+OnStartupSec=2min
+OnUnitInactiveSec=15min
+RandomizedDelaySec=60s
+Unit=git-fleet-fetch.service
+
+[Install]
+WantedBy=timers.target

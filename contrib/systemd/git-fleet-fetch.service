@@ -1,0 +1,14 @@
+[Unit]
+Description=Fetch explicitly registered Git Fleet repositories
+ConditionPathExists=%E/git-fleet/repos.tsv
+
+[Service]
+Type=oneshot
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+Environment=GIT_TERMINAL_PROMPT=0
+Environment="GIT_SSH_COMMAND=ssh -o BatchMode=yes"
+ExecStart=%h/.local/bin/git-fleet fetch --registry-only --local-only
+TimeoutStartSec=10min
+Nice=10
+UMask=0077
+NoNewPrivileges=yes
