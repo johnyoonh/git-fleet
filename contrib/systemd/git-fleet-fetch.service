@@ -6,6 +6,9 @@ ConditionPathExists=%E/git-fleet/repos.tsv
 Type=oneshot
 Environment=PATH=/usr/local/bin:/usr/bin:/bin
 Environment=GIT_TERMINAL_PROMPT=0
+Environment=GIT_FLEET_REGISTRY=%E/git-fleet/repos.tsv
+Environment=GIT_FLEET_DYNAMIC_REGISTRY=/dev/null
+Environment=GIT_FLEET_PR_WATCHLIST=/dev/null
 Environment="GIT_SSH_COMMAND=ssh -o BatchMode=yes"
 ExecStart=%h/.local/bin/git-fleet fetch --registry-only --local-only
 TimeoutStartSec=10min
