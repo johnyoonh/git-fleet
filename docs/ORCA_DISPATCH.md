@@ -1,0 +1,12 @@
+# Local Orca dispatch (experimental, disabled by default)
+
+Run only on a trusted executor with the installed Orca runtime. This prototype consumes the signed job contract in github-agent-router and launches a locally pre-created, approved Orca task. It does not yet poll a broker, create tasks, follow worker completion or publish verification receipts automatically. It never changes the default branch or invokes the merge evaluator. See https://orca.dev/docs/cli/orchestration.
+
+The coordinator must create the Run and Task in Orca, inspect its spec, then map the signed job ID to that task ID, exact repository, issue, base SHA, task class, route and clean dedicated checkout in a trusted local JSON policy outside any PR/worktree. Policy and state directories must be owner-controlled, not writable by workers. Use a dedicated local account or sandbox for untrusted code; environment filtering/worktrees are not security isolation. The agent must not have production credentials. Disable automatic setup hooks unless independently reviewed.
+
+Policy shape: target, orca_executable (absolute installed executable), jobs (object keyed by job_id; each value has repository, issue, base_sha, task_class, route, task_id, checkout). Route fields: id, agent, model, effort. Provision ORCA_JOB_KEY_HEX via local secret manager; never log it. Use a separate key from merge evidence. Confirm model/effort availability on the installed Orca version.
+
+Plan: python3 src/git_fleet/orca_dispatch.py --job /trusted/job.json --policy /trusted/policy.json --state-dir /trusted/state
+Launch: same command with --execute, only after review. It checks the live main SHA, clean checkout and Orca status, reserves job ID before starting a new child worker, and records the raw launch result locally. A duplicate or ambiguous launch is blocked; reconcile via Orca worker inspection, never delete the record and blindly retry. The launch receipt is not completion. Inspect effective model/effort and task/dispatch identity, follow worker_done, and use existing git-fleet verify-pr for exact-tree evidence. No unattended merge or production deployment.
+
+Next rollout: authenticated outbound polling with durable leases, machine-specific identity, and explicit acknowledgment of Orca task/dispatch IDs; separate completion verification and sanitized receipts. Keep any broker disconnected until local fake and real harmless task acceptance succeeds.
