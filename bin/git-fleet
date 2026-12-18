@@ -33,6 +33,7 @@ Reconciliation:
   policy       Show or change automation policy
   verify-pr    Test an exact PR integration in a leased worktree
   integrate-fix Integrate verified repair PRs into the original task branch
+  orca-dispatch Plan, launch, poll, or monitor signed local Orca jobs
 
 Examples:
   git-fleet status
@@ -61,6 +62,7 @@ case "$cmd" in
   fetch) run_engine fetch "$@" ;;
   verify-pr) exec python3 "$MODULE_ROOT/verify_pr.py" "$@" ;;
   integrate-fix) exec python3 "$MODULE_ROOT/integrate_fix.py" "$@" ;;
+  orca-dispatch) exec python3 "$MODULE_ROOT/orca_dispatch.py" "$@" ;;
   sync)
     require_file "$SYNC"
     export GIT_SYNC_ENGINE="$ENGINE"
