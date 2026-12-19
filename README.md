@@ -151,6 +151,12 @@ A simple single-engineer setup can deliberately trade unattended availability an
 
 **Verification is not deployment.** Neither `sync`, `verify-pr` nor `integrate-fix` deploys code or proves runtime health. Promotion, rollback and real-device evidence belong to a separate deployment adapter. The router's strict signed-evidence merge gate must not be bypassed by any independent legacy PR auto-merger.
 
+## Linux worker
+
+An optional fetch-only systemd user timer and setup/verification checklist are
+available in [Linux worker setup](docs/LINUX-WORKER.md). The CLI remains
+scheduler-independent; verification and merge authority are separate.
+
 ## License
 
 MIT
