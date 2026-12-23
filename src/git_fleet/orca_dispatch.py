@@ -679,6 +679,7 @@ def _broker_post(
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
             "Accept": "application/json",
+            "User-Agent": "git-fleet-orca/1.0",
         },
     )
     http_opener = opener or urllib.request.build_opener(_NoRedirectHandler())

@@ -305,7 +305,7 @@ class DispatchTests(unittest.TestCase):
                 def do_POST(self):
                     length = int(self.headers.get("Content-Length", "0"))
                     body = json.loads(self.rfile.read(length).decode("utf-8"))
-                    events.append((self.path, body))
+                    events.append((self.path, body, self.headers.get("User-Agent")))
                     self.send_response(200)
                     self.send_header("Content-Type", "application/json")
                     self.end_headers()
@@ -364,6 +364,7 @@ class DispatchTests(unittest.TestCase):
                 self.assertEqual(completed["state"], "completed")
                 self.assertEqual(completed["broker"], {"state": "completed", "outcome": "succeeded"})
                 self.assertEqual([e[0] for e in events], ["/v1/claim", "/v1/report", "/v1/claim", "/v1/complete"])
+                self.assertTrue(all(e[2] == "git-fleet-orca/1.0" for e in events))
 
                 # Non-localhost HTTP must fail closed even with allow_insecure_localhost=True.
                 with self.assertRaises(ValueError):
